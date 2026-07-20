@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shartnoma boshqaruvi</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#1a2332;--muted:#64748b;--line:#e2e8f0;--blue:#2563eb;--green:#16a34a;--red:#dc2626;--amber:#d97706;--radius:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;padding:20px 16px;border-radius:0 0 16px 16px}
+header .wrap{padding:0 16px}
+header h1{font-size:22px;font-weight:700}
+header p{opacity:.85;font-size:13px;margin-top:4px}
+.tabs{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap}
+.tab{padding:10px 18px;border-radius:10px;background:var(--card);border:1px solid var(--line);cursor:pointer;font-weight:600;font-size:14px;color:var(--muted)}
+.tab.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px}
+.card h2{font-size:17px;margin-bottom:12px}
+.card h3{font-size:15px;margin:10px 0 8px}
+.grid{display:grid;gap:12px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stat .lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.stat .val{font-size:19px;font-weight:700;margin-top:4px}
+.stat.green .val{color:var(--green)}.stat.red .val{color:var(--red)}.stat.blue .val{color:var(--blue)}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:4px;color:#334155}
+input,select,textarea{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px;font-family:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid #bfdbfe;border-color:var(--blue)}
+.field{margin-bottom:12px}
+button{padding:10px 18px;border:none;border-radius:9px;font-size:14px;font-weight:600;cursor:pointer}
+.btn-p{background:var(--blue);color:#fff}.btn-p:hover{background:#1d4ed8}
+.btn-g{background:var(--green);color:#fff}
+.btn-o{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn-r{background:#fee2e2;color:var(--red)}
+.btn-sm{padding:6px 12px;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{background:#f1f5f9;text-align:left;padding:8px 10px;font-size:12px;text-transform:uppercase;letter-spacing:.3px;color:var(--muted);position:sticky;top:0}
+td{padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+tr.paid td{background:#f0fdf4}
+tr.overdue td{background:#fef2f2}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:600}
+.b-green{background:#dcfce7;color:#15803d}.b-red{background:#fee2e2;color:#b91c1c}.b-gray{background:#f1f5f9;color:#475569}.b-amber{background:#fef3c7;color:#b45309}
+.tbl-wrap{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.contract-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;cursor:pointer;flex-wrap:wrap}
+.contract-item.sel{border-color:var(--blue);background:#eff6ff}
+.contract-item b{font-size:14px}
+.contract-item small{color:var(--muted);display:block;margin-top:2px}
+.muted{color:var(--muted);font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.hide{display:none}
+.result-box{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:16px;margin-top:12px}
+.result-box .big{font-size:24px;font-weight:800;color:var(--blue)}
+#doc-out{background:#fff;border:1px solid var(--line);border-radius:10px;padding:32px;margin-top:14px;font-family:'Times New Roman',serif;font-size:14px;line-height:1.55}
+#doc-out h2{text-align:center;font-size:16px;margin:10px 0}
+#doc-out h3{font-size:14px;margin:14px 0 6px;text-align:center}
+#doc-out p{margin:6px 0;text-align:justify;text-indent:28px}
+#doc-out table{font-size:12px;margin:8px 0}
+#doc-out td,#doc-out th{border:1px solid #999;padding:4px 6px;white-space:normal}
+.req{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:16px}
+.req div{border:1px solid #999;padding:10px;font-size:13px}
+input[type=checkbox]{width:18px;height:18px;cursor:pointer}
+@media print{
+ body *{visibility:hidden}
+ #doc-out,#doc-out *{visibility:visible}
+ #doc-out{position:absolute;left:0;top:0;width:100%;border:none;padding:10mm}
+}
+@media(max-width:640px){.req{grid-template-columns:1fr}header h1{font-size:18px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>📋 Shartnoma boshqaruvi</h1>
+<p>To'lov grafigi kuzatuvi · Penya kalkulyatori · Shartnoma generatori — KSZ yer shartnomalari uchun</p>
+</div></header>
+
+<div class="wrap">
+<div class="tabs">
+<div class="tab active" data-t="tracker" onclick="showTab('tracker')">📊 To'lovlar</div>
+<div class="tab" data-t="penya" onclick="showTab('penya')">🧮 Penya kalkulyatori</div>
+<div class="tab" data-t="gen" onclick="showTab('gen')">📄 Shartnoma yaratish</div>
+</div>
+
+<!-- ================= TRACKER ================= -->
+<section id="tab-tracker">
+<div class="card">
+ <div class="row" style="justify-content:space-between">
+  <h2>Shartnomalar</h2>
+  <button class="btn-p btn-sm" onclick="toggleAdd()">+ Yangi shartnoma</button>
+ </div>
+ <div id="add-form" class="hide" style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px">
+  <div class="grid g2">
+   <div class="field"><label>Nomi</label><input id="a-name" placeholder="Masalan: KRUPASNAB MChJ — yer"></div>
+   <div class="field"><label>Turi</label><select id="a-type" onchange="onTypeChange()">
+    <option value="installment">Bo'lib to'lash (foizli, oldi-sotdi)</option>
+    <option value="rent">Ijara (teng to'lovlar, foizsiz)</option>
+   </select></div>
+  </div>
+  <div class="grid g4">
+   <div class="field"><label id="l-principal">Qolgan asosiy qarz (so'm)</label><input id="a-principal" type="number" step="0.01" placeholder="63948959.96"></div>
+   <div class="field"><label id="l-months">Oylar soni</label><input id="a-months" type="number" value="120"></div>
+   <div class="field" id="f-rate"><label>Yillik foiz stavkasi (%)</label><input id="a-rate" type="number" step="0.1" value="14"></div>
+   <div class="field" id="f-step"><label>To'lov davri</label><select id="a-step"><option value="1">Har oy</option><option value="3">Har chorak</option></select></div>
+   <div class="field"><label>Birinchi to'lov sanasi</label><input id="a-start" type="date"></div>
+  </div>
+  <button class="btn-g" onclick="addContract()">Saqlash</button>
+ </div>
+ <div id="contract-list" style="margin-top:12px"></div>
+</div>
+
+<div id="summary" class="grid g4"></div>
+
+<div class="card">
+ <div class="row" style="justify-content:space-between">
+  <h2 id="sched-title">To'lov grafigi</h2>
+  <div class="row">
+   <span class="muted">Penya stavkasi: 0,4% / kun (maks. 50%)</span>
+   <button class="btn-r btn-sm" onclick="delContract()">Shartnomani o'chirish</button>
+  </div>
+ </div>
+ <p class="muted" style="margin:6px 0 12px">To'lovni amalga oshirganingizda ✔ belgilang — ma'lumot brauzeringizda saqlanib qoladi. Foizlar Markaziy bank stavkasi asosida hisoblangan; stavka o'zgarsa, shartnoma bo'yicha foizlar ham o'zgaradi.</p>
+ <div class="tbl-wrap"><table id="sched-tbl"></table></div>
+</div>
+</section>
+
+<!-- ================= PENYA ================= -->
+<section id="tab-penya" class="hide">
+<div class="card">
+<h2>Penya kalkulyatori</h2>
+<p class="muted" style="margin-bottom:12px">Shartnoma sharti: har kechiktirilgan kun uchun to'lanmagan summaning 0,4% miqdorida penya, lekin summaning 50% dan oshmaydi. (Oldi-sotdi shartnomasida hisoblangan foizlarga penya qo'llanilmaydi — faqat asosiy to'lovga.)</p>
+<div class="grid g4">
+ <div class="field"><label>To'lanmagan summa (so'm)</label><input id="p-sum" type="number" step="0.01" placeholder="532908"></div>
+ <div class="field"><label>To'lov muddati (oxirgi sana)</label><input id="p-due" type="date"></div>
+ <div class="field"><label>Haqiqiy to'lov sanasi</label><input id="p-paid" type="date"></div>
+ <div class="field"><label>Penya stavkasi (% / kun)</label><input id="p-rate" type="number" step="0.1" value="0.4"></div>
+</div>
+<button class="btn-p" onclick="calcPenya()">Hisoblash</button>
+<div id="p-out"></div>
+</div>
+</section>
+
+<!-- ================= GENERATOR ================= -->
+<section id="tab-gen" class="hide">
+<div class="card">
+<h2>Shartnoma generatori</h2>
+<div class="field" style="max-width:420px"><label>Shartnoma turi</label>
+<select id="g-type" onchange="onGenType()">
+ <option value="sale">Oldi-sotdi (yer uchastkasi, auksion asosida)</option>
+ <option value="rent">Ijara (KSZ yer uchastkasi, uzoq muddatli)</option>
+</select></div>
+
+<div id="g-common" class="grid g2">
+ <div class="field"><label>Shartnoma sanasi</label><input id="g-date" type="date"></div>
+ <div class="field"><label>Shartnoma raqami</label><input id="g-num" placeholder="1091089327-26"></div>
+ <div class="field"><label>Sotuvchi / Ijaraga beruvchi (tashkilot)</label><input id="g-seller" value="Sirdaryo viloyati kichik sanoat zonalarini boshqarish dirseksiyasi"></div>
+ <div class="field"><label>Sotuvchi rahbari (F.I.Sh.)</label><input id="g-seller-dir" placeholder="ADJITAIROV ILVIZ DILYAVEROVICH"></div>
+ <div class="field"><label>Sotuvchi manzili</label><input id="g-seller-addr" value="Sirdaryo viloyati, Guliston shahri, Islom Karimov ko'chasi, 35-uy"></div>
+ <div class="field"><label>Sotuvchi STIR / bank rekvizitlari</label><input id="g-seller-req" value="STIR: 306644816, H/r: 460010860244017049990018001, Ipoteka-bank Sirdaryo filiali, MFO: 00364"></div>
+ <div class="field"><label>Xaridor / Ijaraga oluvchi (tashkilot)</label><input id="g-buyer" placeholder='"KRUPASNAB" MChJ'></div>
+ <div class="field"><label>Xaridor rahbari (F.I.Sh.)</label><input id="g-buyer-dir" placeholder="KURBANOV NODIRJON MAXAMADJANOVICH"></div>
+ <div class="field"><label>Xaridor manzili</label><input id="g-buyer-addr" placeholder="Toshkent sh., Olmazor tumani ..."></div>
+ <div class="field"><label>Xaridor STIR / bank rekvizitlari</label><input id="g-buyer-req" placeholder="STIR: ..., H/r: ..., bank, MFO"></div>
+ <div class="field"><label>Yer uchastkasi joylashuvi</label><input id="g-loc" placeholder="Sirdaryo viloyati, Sayxunobod tumani, Farovon MFY"></div>
+ <div class="field"><label>Maydoni</label><input id="g-area" placeholder="0.2451 ga (yoki 100 kv.m)"></div>
+ <div class="field"><label>Auksion bayonnomasi raqami va sanasi</label><input id="g-protocol" placeholder="YU-1324430, 10.03.2026"></div>
+ <div class="field"><label>Foydalanish maqsadi</label><input id="g-purpose" placeholder="Un, don va ozuqa ishlab chiqarish korxonasi qurish"></div>
+</div>
+
+<div id="g-sale" class="grid g4" style="margin-top:4px">
+ <div class="field"><label>Umumiy narx (so'm, QQSsiz)</label><input id="g-price" type="number" step="0.01" placeholder="75234070.54"></div>
+ <div class="field"><label>Boshlang'ich to'lov (%)</label><input id="g-init" type="number" step="0.1" value="15"></div>
+ <div class="field"><label>Bo'lib to'lash muddati (oy)</label><input id="g-months" type="number" value="120"></div>
+ <div class="field"><label>MB stavkasi (%)</label><input id="g-rate" type="number" step="0.1" value="14"></div>
+ <div class="field"><label>Ijara huquqi muddati (yil)</label><input id="g-term" type="number" value="15"></div>
+ <div class="field"><label>Lot raqami</label><input id="g-lot" placeholder="22211065"></div>
+ <div class="field"><label>Unikal raqam</label><input id="g-unik" placeholder="KA1724216005/142-1"></div>
+</div>
+
+<div id="g-rent" class="grid g4 hide" style="margin-top:4px">
+ <div class="field"><label>1 kv.m uchun yillik ijara (so'm)</label><input id="g-rsqm" type="number" step="0.01" value="2018"></div>
+ <div class="field"><label>Maydon (kv.m, hisob uchun)</label><input id="g-rarea" type="number" step="0.01" value="100"></div>
+ <div class="field"><label>Ijara muddati (yil)</label><input id="g-ryears" type="number" value="5"></div>
+ <div class="field"><label>Yaratiladigan ish o'rinlari</label><input id="g-rjobs" type="number" value="3"></div>
+</div>
+
+<div class="row" style="margin-top:8px">
+ <button class="btn-p" onclick="genDoc()">Shartnomani yaratish</button>
+ <button class="btn-o" onclick="window.print()">🖨 Chop etish / PDF</button>
+ <button class="btn-o" onclick="copyDoc()">📋 Nusxalash</button>
+</div>
+<p class="muted" style="margin-top:8px">Eslatma: bu hujjat namunaviy loyiha bo'lib, yuridik hujjat sifatida foydalanishdan oldin mutaxassis bilan ko'rib chiqing.</p>
+</div>
+<div id="doc-out" class="hide"></div>
+</section>
+</div>
+
+<script>
+/* ===== Utils ===== */
+const round2=n=>Math.round(n*100)/100;
+const fmt=n=>new Intl.NumberFormat('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
+const fmt0=n=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0}).format(n);
+const yearDays=y=>((y%4==0&&y%100!=0)||y%400==0)?366:365;
+const daysBetween=(a,b)=>Math.round((b-a)/86400000);
+function addMonths(d,n){const y=d.getFullYear(),m=d.getMonth()+n,day=d.getDate();const last=new Date(y,m+1,0).getDate();return new Date(y,m,Math.min(day,last));}
+const fmtDate=d=>('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+d.getFullYear();
+const parseD=s=>{const p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2]);};
+const today=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate());};
+
+/* ===== State ===== */
+let store={contracts:[],sel:0};
+const DEFAULTS=[
+ {id:1,name:'"KRUPASNAB" MChJ — 0.2451 ga yer (Sayxunobod, Farovon MFY)',type:'installment',principal:63948959.96,months:120,rate:14,step:1,start:'2026-04-12',paid:{},note:'Shartnoma №1091089327-26, 12.03.2026. Umumiy narx 75 234 070,54 so\'m, 15% boshlang\'ich to\'lov to\'langan.'},
+ {id:2,name:'"IDEAL ASR" MChJ — 100 kv.m yer ijarasi (Guliston KSZ)',type:'rent',principal:1009000,months:20,rate:0,step:3,start:'2023-04-10',perAmount:50450,paid:{},note:'Yillik ijara 201 800 so\'m, chorakiga 50 450 so\'m, 5 yil.'}
+];
+function load(){
+ try{const s=localStorage.getItem('shartnoma_app_v1');if(s){store=JSON.parse(s);return;}}catch(e){}
+ store={contracts:JSON.parse(JSON.stringify(DEFAULTS)),sel:0};
+}
+function save(){try{localStorage.setItem('shartnoma_app_v1',JSON.stringify(store));}catch(e){}}
+
+/* ===== Schedule ===== */
+function buildSchedule(c){
+ const rows=[];const start=parseD(c.start);
+ if(c.type==='installment'){
+  const per=round2(c.principal/c.months);
+  for(let i=1;i<=c.months;i++){
+   const bal=round2(c.principal-per*(i-1));
+   const prev=i===1?addMonths(start,-1):addMonths(start,i-2);
+   const due=addMonths(start,i-1);
+   const days=daysBetween(prev,due);
+   const interest=round2(bal*(c.rate/100)*days/yearDays(due.getFullYear()));
+   const pr=i===c.months?bal:per;
+   rows.push({i,due,bal,interest,principal:pr,total:round2(pr+interest)});
+  }
+ }else{
+  for(let i=1;i<=c.months;i++){
+   const due=addMonths(start,(i-1)*c.step);
+   rows.push({i,due,bal:round2(c.perAmount*(c.months-i+1)),interest:0,principal:c.perAmount,total:c.perAmount});
+  }
+ }
+ return rows;
+}
+function rowPenya(c,r){
+ const t=today();
+ if(c.paid[r.i]||r.due>=t)return 0;
+ const days=daysBetween(r.due,t);
+ const base=c.type==='installment'?r.principal:r.total; /* foizlarga penya hisoblanmaydi */
+ return round2(Math.min(base*0.004*days,base*0.5));
+}
+
+/* ===== Render tracker ===== */
+function renderList(){
+ const el=document.getElementById('contract-list');
+ el.innerHTML=store.contracts.map((c,idx)=>`
+  <div class="contract-item ${idx===store.sel?'sel':''}" onclick="selectC(${idx})">
+   <div><b>${c.name}</b><small>${c.note||''}</small></div>
+   <span class="badge ${c.type==='installment'?'b-amber':'b-gray'}">${c.type==='installment'?"Bo'lib to'lash":"Ijara"}</span>
+  </div>`).join('')||'<p class="muted">Shartnoma yo\'q. "+ Yangi shartnoma" tugmasini bosing.</p>';
+}
+function renderSched(){
+ const c=store.contracts[store.sel];
+ const tbl=document.getElementById('sched-tbl');
+ const sum=document.getElementById('summary');
+ if(!c){tbl.innerHTML='';sum.innerHTML='';document.getElementById('sched-title').textContent='To\'lov grafigi';return;}
+ document.getElementById('sched-title').textContent='To\'lov grafigi — '+c.name;
+ const rows=buildSchedule(c);
+ const t=today();
+ let paidSum=0,leftSum=0,overdueSum=0,overdueCnt=0,next=null,penyaSum=0;
+ rows.forEach(r=>{
+  if(c.paid[r.i]){paidSum+=r.total;}
+  else{leftSum+=r.total;
+   if(r.due<t){overdueSum+=r.total;overdueCnt++;penyaSum+=rowPenya(c,r);}
+   else if(!next)next=r;}
+ });
+ sum.innerHTML=`
+  <div class="stat green"><div class="lbl">To'langan</div><div class="val">${fmt(paidSum)} so'm</div></div>
+  <div class="stat blue"><div class="lbl">Qoldiq (jami)</div><div class="val">${fmt(leftSum)} so'm</div></div>
+  <div class="stat red"><div class="lbl">Muddati o'tgan (${overdueCnt} ta) + penya</div><div class="val">${fmt(overdueSum+penyaSum)} so'm</div></div>
+  <div class="stat"><div class="lbl">Keyingi to'lov</div><div class="val">${next?fmtDate(next.due)+' — '+fmt(next.total):'—'} ${next?"so'm":''}</div></div>`;
+ const isInst=c.type==='installment';
+ tbl.innerHTML=`<thead><tr><th>✔</th><th>№</th><th>Muddat</th>${isInst?'<th>Qarz qoldig\'i</th><th>Foiz</th><th>Asosiy to\'lov</th>':''}<th>Jami to'lov</th><th>Holat</th></tr></thead><tbody>`+
+ rows.map(r=>{
+  const paid=!!c.paid[r.i];
+  const overdue=!paid&&r.due<t;
+  const pen=rowPenya(c,r);
+  let st=paid?'<span class="badge b-green">To\'langan</span>':overdue?`<span class="badge b-red">${daysBetween(r.due,t)} kun kechikkan · penya ${fmt(pen)}</span>`:'<span class="badge b-gray">Kutilmoqda</span>';
+  return `<tr class="${paid?'paid':overdue?'overdue':''}">
+   <td><input type="checkbox" ${paid?'checked':''} onchange="togglePaid(${r.i})"></td>
+   <td>${r.i}</td><td>${fmtDate(r.due)}</td>
+   ${isInst?`<td>${fmt(r.bal)}</td><td>${fmt(r.interest)}</td><td>${fmt(r.principal)}</td>`:''}
+   <td><b>${fmt(r.total)}</b></td><td>${st}</td></tr>`;
+ }).join('')+`</tbody>`;
+}
+function selectC(i){store.sel=i;save();renderList();renderSched();}
+function togglePaid(i){const c=store.contracts[store.sel];if(c.paid[i])delete c.paid[i];else c.paid[i]=true;save();renderSched();}
+function toggleAdd(){document.getElementById('add-form').classList.toggle('hide');}
+function onTypeChange(){
+ const t=document.getElementById('a-type').value;
+ document.getElementById('f-rate').style.display=t==='installment'?'':'none';
+ document.getElementById('l-principal').textContent=t==='installment'?"Qolgan asosiy qarz (so'm)":"Bir to'lov summasi (so'm)";
+ document.getElementById('l-months').textContent=t==='installment'?"Oylar soni":"To'lovlar soni";
+ document.getElementById('f-step').style.display=t==='rent'?'':'none';
+}
+function addContract(){
+ const t=document.getElementById('a-type').value;
+ const name=document.getElementById('a-name').value.trim()||'Yangi shartnoma';
+ const p=parseFloat(document.getElementById('a-principal').value);
+ const m=parseInt(document.getElementById('a-months').value);
+ const start=document.getElementById('a-start').value;
+ if(!p||!m||!start){alert('Summa, muddat va sanani kiriting');return;}
+ const c={id:Date.now(),name,type:t,months:m,start,paid:{},step:1,rate:0,principal:0};
+ if(t==='installment'){c.principal=p;c.rate=parseFloat(document.getElementById('a-rate').value)||0;}
+ else{c.perAmount=p;c.step=parseInt(document.getElementById('a-step').value);c.principal=round2(p*m);}
+ store.contracts.push(c);store.sel=store.contracts.length-1;save();
+ document.getElementById('add-form').classList.add('hide');
+ renderList();renderSched();
+}
+function delContract(){
+ if(!store.contracts[store.sel])return;
+ if(!confirm('Bu shartnomani o\'chirasizmi?'))return;
+ store.contracts.splice(store.sel,1);store.sel=0;save();renderList();renderSched();
+}
+
+/* ===== Penya calc ===== */
+function calcPenya(){
+ const s=parseFloat(document.getElementById('p-sum').value);
+ const due=document.getElementById('p-due').value;
+ const paid=document.getElementById('p-paid').value;
+ const rate=parseFloat(document.getElementById('p-rate').value)/100;
+ const out=document.getElementById('p-out');
+ if(!s||!due||!paid){out.innerHTML='<p class="muted" style="margin-top:10px">Barcha maydonlarni to\'ldiring.</p>';return;}
+ const days=Math.max(0,daysBetween(parseD(due),parseD(paid)));
+ const raw=s*rate*days,cap=s*0.5,pen=round2(Math.min(raw,cap));
+ out.innerHTML=`<div class="result-box">
+  <div class="row" style="gap:30px">
+   <div><div class="muted">Kechikish</div><b style="font-size:18px">${days} kun</b></div>
+   <div><div class="muted">Penya</div><div class="big">${fmt(pen)} so'm</div></div>
+   <div><div class="muted">Jami to'lov (summa + penya)</div><b style="font-size:18px">${fmt(round2(s+pen))} so'm</b></div>
+  </div>
+  ${raw>cap?'<p style="margin-top:8px;color:var(--amber)">⚠ Penya 50% chegarasiga yetdi — shartnomaga ko\'ra undan oshmaydi.'+(days>30?' Bundan tashqari, 1 oydan ortiq kechikishda sotuvchi shartnomani bir tomonlama bekor qilib, 15% jarima qo\'llashi mumkin.':'')+'</p>':''}
+  ${days>30&&raw<=cap?'<p style="margin-top:8px;color:var(--amber)">⚠ Diqqat: oldi-sotdi shartnomasi bo\'yicha to\'lov 1 oydan ortiq kechiksa, sotuvchi shartnomani bir tomonlama bekor qilib, sotib olish to\'lovlarining 15% miqdorida jarima qo\'llashi mumkin.</p>':''}
+ </div>`;
+}
+
+/* ===== Generator ===== */
+function onGenType(){
+ const t=document.getElementById('g-type').value;
+ document.getElementById('g-sale').classList.toggle('hide',t!=='sale');
+ document.getElementById('g-rent').classList.toggle('hide',t!=='rent');
+}
+const v=id=>document.getElementById(id).value.trim();
+function genDoc(){
+ const t=document.getElementById('g-type').value;
+ const out=document.getElementById('doc-out');
+ out.classList.remove('hide');
+ out.innerHTML=t==='sale'?genSale():genRent();
+ out.scrollIntoView({behavior:'smooth'});
+}
+function schedTableHTML(principal,months,rate,startStr){
+ const c={type:'installment',principal,months,rate,start:startStr,paid:{}};
+ const rows=buildSchedule(c);
+ let ti=0,tp=0,tt=0;
+ const body=rows.map(r=>{ti+=r.interest;tp+=r.principal;tt+=r.total;
+  return `<tr><td>${r.i}</td><td>${fmtDate(r.due)}</td><td>${fmt(r.bal)}</td><td>${fmt(r.interest)}</td><td>${fmt(r.principal)}</td><td>${fmt(r.total)}</td></tr>`;}).join('');
+ return `<table><tr><th>T/r</th><th>To'lovning oxirgi sanasi</th><th>Qarz qoldig'i</th><th>Foizlar (${rate}%)</th><th>Sotib olish to'lovi</th><th>Jami</th></tr>${body}
+ <tr><th colspan="3">JAMI</th><th>${fmt(round2(ti))}</th><th>${fmt(round2(tp))}</th><th>${fmt(round2(tt))}</th></tr></table>`;
+}
+function genSale(){
+ const date=v('g-date')?fmtDate(parseD(v('g-date'))):'«___» ________';
+ const price=parseFloat(v('g-price'))||0;
+ const initPct=parseFloat(v('g-init'))||0;
+ const init=round2(price*initPct/100);
+ const rest=round2(price-init);
+ const months=parseInt(v('g-months'))||120;
+ const rate=parseFloat(v('g-rate'))||14;
+ const startStr=v('g-date')?(()=>{const d=addMonths(parseD(v('g-date')),1);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);})():null;
+ return `
+ <h2>${v('g-seller')||'________'}<br>va<br>${v('g-buyer')||'________'}<br>o'rtasida</h2>
+ <p style="text-align:center;text-indent:0">lot raqami «${v('g-lot')||'____'}», unikal raqami «${v('g-unik')||'____'}» bo'lgan, «${v('g-loc')||'________'}» hududida joylashgan «${v('g-area')||'____'}» yer uchastkasini</p>
+ <h2>ELEKTRON ONLAYN-AUKSION ASOSIDA SOTISH BO'YICHA<br>OLDI-SOTDI SHARTNOMASI</h2>
+ <p style="text-align:center;text-indent:0">№ ${v('g-num')||'________'} &nbsp;&nbsp;&nbsp; ${date}</p>
+ <p>Mazkur shartnoma ${date}da ${v('g-seller-addr')||'________'} manzilda joylashgan ${v('g-seller')||'________'} nomidan ${v('g-seller-dir')||'________'} (keyingi o'rinlarda – Sotuvchi) hamda ${v('g-buyer-addr')||'________'} manzilda joylashgan ${v('g-buyer')||'________'} nomidan ${v('g-buyer-dir')||'________'} (keyingi o'rinlarda – Xaridor) o'rtasida tuzildi.</p>
+ <h3>1. SHARTNOMA PREDMETI</h3>
+ <p>1.1. «Elektron-onlayn auksionlarni tashkil etish» AJ tomonidan o'tkazilgan elektron auksion natijalari to'g'risidagi ${v('g-protocol')||'________'}-sonli bayonnomaga asosan Sotuvchi ${v('g-loc')||'________'} hududida joylashgan ${v('g-area')||'____'} yer uchastkasini ${v('g-term')||'15'} yilga ijara huquqi asosida Xaridorga sotish majburiyatini oladi.</p>
+ <p>1.2. Yer uchastkasiga bo'lgan ijara huquqi Davlat kadastr palatasining hududiy boshqarmasi tomonidan belgilangan tartibda davlat ro'yxatidan o'tkazilgandan so'ng Xaridorga o'tadi.</p>
+ <p>1.3. Ushbu yer uchastkasida ${v('g-purpose')||'________'} belgilangan.</p>
+ <h3>2. SOTIB OLISH NARXI VA TO'LASH TARTIBI</h3>
+ <p>2.1. Yer uchastkasini sotib olish to'lovlari ${fmt(price)} so'mni (QQSsiz) tashkil etadi. Bunda Xaridor tomonidan «E-auksion» platformasida to'langan ${fmt(init)} so'm (${initPct}%) sotib olish to'lovlarining bir qismi sifatida qabul qilinadi.</p>
+ <p>2.2. Qolgan ${fmt(rest)} so'm (${100-initPct}%) har oyda teng ulushlarda, Markaziy bankning asosiy stavkasi (${rate}%) bo'yicha foiz hisoblangan holda, quyidagi grafik asosida bo'lib-bo'lib to'lanadi:</p>
+ ${startStr?schedTableHTML(rest,months,rate,startStr):'<p><i>(Grafik uchun shartnoma sanasini kiriting)</i></p>'}
+ <p>2.3. Xaridor tomonidan to'langan har bir to'lov birinchi navbatda hisoblangan foizlarga, qolgan mablag' sotib olish to'lovlariga qabul qilinadi. Markaziy bank asosiy stavkasi o'zgargan taqdirda hisoblanadigan foizlar ham mutanosib ravishda o'zgaradi.</p>
+ <h3>3. TARAFLARNING JAVOBGARLIGI</h3>
+ <p>3.1. Sotib olish to'lovlari o'z vaqtida to'lanmagan taqdirda Xaridor har bir kechiktirilgan kun uchun o'z vaqtida to'lanmagan to'lovlarning 0,4% miqdorida, lekin 50% dan oshmagan miqdorda penya to'laydi. Hisoblangan foizlar o'z vaqtida to'lanmaganligi uchun penya hisoblanmaydi.</p>
+ <p>3.2. To'lov muddati o'tgan davr tugagandan keyin bir oy davomida to'lovlar amalga oshirilmasa, Sotuvchi shartnomani bir tomonlama bekor qilishga haqli va sotib olish to'lovlarining 15% miqdorida jarima qo'llaydi.</p>
+ <p>3.3. Shartnoma bekor qilinganda Xaridor yer uchastkasida qurilgan obyektlarni 10 kun ichida o'z hisobidan buzib olib chiqib, uchastkani qabul qilingan holatda qaytaradi.</p>
+ <h3>4. NIZOLARNI HAL QILISH</h3>
+ <p>4.1. Nizolar muzokaralar yo'li bilan, kelishuvga erishilmasa mediatsiya tartibida, so'ngra sud tartibida hal qilinadi.</p>
+ <h3>5. TARAFLARNING REKVIZITLARI</h3>
+ <div class="req">
+  <div><b>SOTUVCHI</b><br>${v('g-seller')||'________'}<br>Manzil: ${v('g-seller-addr')||'____'}<br>${v('g-seller-req')||'____'}<br><br>_____________ ${v('g-seller-dir')||''}</div>
+  <div><b>XARIDOR</b><br>${v('g-buyer')||'________'}<br>Manzil: ${v('g-buyer-addr')||'____'}<br>${v('g-buyer-req')||'____'}<br><br>_____________ ${v('g-buyer-dir')||''}</div>
+ </div>`;
+}
+function genRent(){
+ const date=v('g-date')?fmtDate(parseD(v('g-date'))):'«___» ________';
+ const sqm=parseFloat(v('g-rsqm'))||0,area=parseFloat(v('g-rarea'))||0;
+ const yearly=round2(sqm*area),q=round2(yearly/4);
+ return `
+ <p style="text-align:center;text-indent:0">Kichik sanoat zonasi hududida joylashgan yer uchastkasi (ishlab chiqarish obyekti)ni uzoq muddatli ijaraga berish bo'yicha</p>
+ <h2>SHARTNOMA</h2>
+ <p style="text-align:center;text-indent:0">№ ${v('g-num')||'____'} &nbsp;&nbsp; ${date}</p>
+ <p>Keyingi o'rinlarda «Ijaraga beruvchi» deb nomlanadigan ${v('g-seller')||'________'} nomidan ${v('g-seller-dir')||'________'} bir tomondan, keyingi o'rinlarda «Ijaraga oluvchi» deb nomlanuvchi ${v('g-buyer')||'________'} nomidan ${v('g-buyer-dir')||'________'} ikkinchi tomondan, ${v('g-protocol')||'________'}-sonli elektron-onlayn auksion natijalari to'g'risidagi bayonnomaga asosan mazkur shartnomani tuzdilar.</p>
+ <h3>I. SHARTNOMA PREDMETI</h3>
+ <p>1.1. Ijaraga beruvchi ${v('g-loc')||'________'}da joylashgan jami ${v('g-area')||area+' kv.m'} yer maydonini ${v('g-ryears')||'5'} yilga uzoq muddatli ijaraga beradi. Yer uchastkasining chegaralari shartnomaning ajralmas qismi bo'lgan xaritada ko'rsatiladi.</p>
+ <p>1.2. Yer uchastkasi investitsiya loyihasini amalga oshirish uchun beriladi: ${v('g-purpose')||'________'} hamda ${v('g-rjobs')||'__'} ta yangi ish o'rni yaratiladi.</p>
+ <h3>II. IJARA NARXI VA TO'LOV</h3>
+ <p>2.1. Yillik ijara to'lovi 1 kv.m uchun ${fmt(sqm)} so'mdan belgilanadi. Yillik umumiy miqdori (${fmt0(area)} kv.m × ${fmt(sqm)} so'm) ${fmt(yearly)} so'mni tashkil etadi va har chorak uchun ${fmt(q)} so'mdan to'lanadi.</p>
+ <p>2.2. Ijaraga oluvchi ijara to'lovini shartnoma kuchga kirgan kundan boshlab birinchi chorak uchun 10 kunda, keyinchalik har chorakning birinchi oyi 10-sanasiga qadar 100% oldindan to'laydi.</p>
+ <p>2.3. Davlat ko'chmas mulkidan foydalanganlik uchun ijara to'lovining eng kam stavkalari o'zgartirilganda Ijaraga beruvchi tomonidan ijara haqi miqdori bir tomonlama mutanosib o'zgartirilishi mumkin.</p>
+ <h3>III. TARAFLARNING JAVOBGARLIGI</h3>
+ <p>3.1. Taraflardan biri majburiyatlarini bajarmagan taqdirda kechiktirilgan har bir kun uchun bajarilmagan qism summasining 0,4% miqdorida, lekin 50% dan oshmagan miqdorda penya to'laydi.</p>
+ <p>3.2. Obyektdan shartnomada belgilangandan boshqa maqsadda foydalanilganda yoki subijaraga berilganda o'sha davr uchun ijara haqi ikki baravar miqdorda undiriladi.</p>
+ <h3>IV. SHARTNOMANI BEKOR QILISH</h3>
+ <p>4.1. Ijaraga oluvchining «KSZ ishtirokchisi maqomi» bekor qilinganda shartnoma Ijaraga beruvchi tomonidan bir tomonlama bekor qilinadi va 10 kun ichida xabar beriladi. Shartnomani bekor qilishga qaror qilgan taraf ikkinchi tarafga bir oy oldin yozma bildirishnoma yuboradi.</p>
+ <p>4.2. Shartnoma uch nusxada tuziladi va belgilangan tartibda ro'yxatdan o'tkazilgan paytdan kuchga kiradi.</p>
+ <h3>V. TOMONLARNING MANZILI VA REKVIZITLARI</h3>
+ <div class="req">
+  <div><b>IJARAGA BERUVCHI</b><br>${v('g-seller')||'________'}<br>Manzil: ${v('g-seller-addr')||'____'}<br>${v('g-seller-req')||'____'}<br><br>_____________ ${v('g-seller-dir')||''}</div>
+  <div><b>IJARAGA OLUVCHI</b><br>${v('g-buyer')||'________'}<br>Manzil: ${v('g-buyer-addr')||'____'}<br>${v('g-buyer-req')||'____'}<br><br>_____________ ${v('g-buyer-dir')||''}</div>
+ </div>`;
+}
+function copyDoc(){
+ const el=document.getElementById('doc-out');
+ if(el.classList.contains('hide')){alert('Avval shartnomani yarating');return;}
+ navigator.clipboard.writeText(el.innerText).then(()=>alert('Nusxalandi!'),()=>alert('Nusxalab bo\'lmadi'));
+}
+
+/* ===== Tabs ===== */
+function showTab(t){
+ document.querySelectorAll('.tab').forEach(e=>e.classList.toggle('active',e.dataset.t===t));
+ ['tracker','penya','gen'].forEach(x=>document.getElementById('tab-'+x).classList.toggle('hide',x!==t));
+}
+
+/* ===== Init ===== */
+load();renderList();renderSched();onTypeChange();onGenType();
+document.getElementById('p-paid').valueAsDate=new Date();
+</script>
+</body>
+</html>
